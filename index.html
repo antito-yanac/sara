@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualización de dominio · SARA · Antamina Seguridad</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #eceeef;
+      color: #1c1917;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2.5rem 1.5rem;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .icon-wrapper {
+      margin-bottom: 1.5rem;
+    }
+
+    .sara-icon {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: clamp(1.1rem, 3vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 2.2rem;
+    }
+
+    .message {
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      line-height: 1.55;
+      color: #262321;
+      max-width: 540px;
+    }
+
+    .message strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .bottom-bar-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 0 1rem;
+    }
+
+    .bottom-bar {
+      background-color: #006847;
+      width: 92%;
+      max-width: 960px;
+      padding: 1.5rem 2.25rem;
+      clip-path: polygon(45px 0, calc(100% - 45px) 0, 100% 100%, 0 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0, 104, 71, 0.22);
+    }
+
+    .cta-button {
+      background-color: #fde047;
+      color: #06281e;
+      text-decoration: none;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      border: 2px solid #fef08a;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-button:hover {
+      background-color: #ffffff;
+      color: #004d34;
+      border-color: #ffffff;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
+    }
+
+    .cta-button:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    @media (max-width: 480px) {
+      .bottom-bar-wrapper {
+        padding: 0;
+      }
+      .bottom-bar {
+        width: 100%;
+        clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+        padding: 1.35rem 1rem;
+      }
+      .cta-button {
+        width: 100%;
+        justify-content: center;
+        padding: 0.85rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <div class="icon-wrapper">
+      <img src="./web-app-manifest-192x192.png" alt="SARA - Sistema de Alerta de Tormenta Eléctrica" class="sara-icon">
+    </div>
+
+    <h1>NOS MUDAMOS</h1>
+    <h2>PARA OFRECER UN MEJOR SERVICIO</h2>
+
+    <div class="message">
+      <strong>¡Tu seguridad es nuestra prioridad!</strong>
+      <span>La naturaleza avisa, SARA te protege.</span>
+    </div>
+  </main>
+
+  <footer class="bottom-bar-wrapper">
+    <div class="bottom-bar">
+      <a class="cta-button" href="https://antasecurity.com">
+        Ir al sitio seguro → https://antasecurity.com
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
