@@ -11,6 +11,10 @@
       padding: 0;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background-color: #eceeef;
@@ -27,7 +31,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-evenly;
       align-items: center;
       padding: 1.5rem 1.25rem;
       max-width: 720px;
@@ -36,18 +40,21 @@
     }
 
     .icon-wrapper {
-      margin-bottom: 1.15rem;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
     .sara-icon {
-      width: 112px;
-      height: 112px;
+      width: clamp(96px, 18vw, 128px);
+      height: clamp(96px, 18vw, 128px);
       object-fit: contain;
       border-radius: 16px;
       display: block;
+    }
+
+    .titles-group {
+      width: 100%;
     }
 
     h1 {
@@ -56,7 +63,7 @@
       letter-spacing: -0.02em;
       line-height: 1.05;
       text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
       width: 100%;
     }
 
@@ -65,13 +72,12 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      margin-bottom: 1.75rem;
       width: 100%;
     }
 
     .message {
-      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
-      line-height: 1.5;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      line-height: 1.55;
       color: #262321;
       max-width: 540px;
       width: 100%;
@@ -81,7 +87,7 @@
     .message strong {
       display: block;
       font-weight: 700;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     .bottom-bar-wrapper {
@@ -137,17 +143,7 @@
 
     @media (max-width: 600px) {
       .container {
-        padding: 1rem 1rem 1.25rem;
-        justify-content: center;
-      }
-
-      .icon-wrapper {
-        margin-bottom: 0.9rem;
-      }
-
-      .sara-icon {
-        width: 96px;
-        height: 96px;
+        padding: 1.25rem 1rem;
       }
 
       h1 {
@@ -156,7 +152,6 @@
 
       h2 {
         font-size: clamp(0.92rem, 3.8vw, 1.15rem);
-        margin-bottom: 1.35rem;
       }
 
       .message {
@@ -172,7 +167,7 @@
       .bottom-bar {
         width: 100%;
         clip-path: none;
-        padding: 1.15rem 1rem;
+        padding: 1.25rem 1rem;
         box-shadow: 0 -4px 14px rgba(0, 104, 71, 0.18);
       }
 
@@ -180,7 +175,7 @@
         width: 100%;
         max-width: 360px;
         margin: 0 auto;
-        padding: 0.8rem 1.1rem;
+        padding: 0.85rem 1.1rem;
         font-size: 0.98rem;
       }
     }
@@ -193,8 +188,10 @@
       <img src="./web-app-manifest-192x192.png" alt="SARA - Sistema de Alerta de Tormenta Eléctrica" class="sara-icon">
     </div>
 
-    <h1>NOS MUDAMOS</h1>
-    <h2>PARA OFRECER UN MEJOR SERVICIO</h2>
+    <div class="titles-group">
+      <h1>NOS MUDAMOS</h1>
+      <h2>PARA OFRECER UN MEJOR SERVICIO</h2>
+    </div>
 
     <div class="message">
       <strong>¡Tu seguridad es nuestra prioridad!</strong>
