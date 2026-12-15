@@ -2,9 +2,23 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Actualización de dominio · SARA · Antamina Seguridad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SARA · Sistema de Alerta de Tormentas Eléctricas · Antamina</title>
+  <link rel="icon" type="image/png" href="./web-app-manifest-192x192.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
+    :root {
+      --antamina-green: #006847;
+      --antamina-emerald: #009b68;
+      --electric-gold: #fde047;
+      --electric-cyan: #38bdf8;
+      --bg-deep: #040d11;
+      --glass-bg: rgba(7, 22, 26, 0.72);
+      --glass-border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,199 +27,551 @@
 
     html, body {
       height: 100%;
+      width: 100%;
     }
 
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: #eceeef;
-      color: #1c1917;
+      color: var(--text-main);
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(0, 155, 104, 0.25), transparent 55%),
+        radial-gradient(circle at 80% 10%, rgba(253, 224, 71, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(4, 13, 17, 0.62) 0%, rgba(4, 13, 17, 0.78) 55%, rgba(2, 10, 13, 0.92) 100%),
+        url('./fondo-sara.jpg') center center / cover no-repeat fixed,
+        var(--bg-deep);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.14), transparent 50%);
+      animation: atmosphericPulse 7s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes atmosphericPulse {
+      0% { opacity: 0.35; }
+      50% { opacity: 0.75; }
+      100% { opacity: 0.45; }
+    }
+
+    .main-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: clamp(0.9rem, 2.5vh, 1.5rem) 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      text-align: center;
+      gap: 0.75rem;
     }
 
-    .container {
-      flex: 1;
+    .brand-header {
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
       align-items: center;
-      padding: 1.5rem 1.25rem;
-      max-width: 720px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .icon-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .sara-icon {
-      width: clamp(96px, 18vw, 128px);
-      height: clamp(96px, 18vw, 128px);
-      object-fit: contain;
-      border-radius: 16px;
-      display: block;
-    }
-
-    .titles-group {
+      gap: 0.45rem;
       width: 100%;
     }
 
-    h1 {
-      font-size: clamp(2.4rem, 7vw, 4.4rem);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(0, 104, 71, 0.48);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      backdrop-filter: blur(8px);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--electric-gold);
+      box-shadow: 0 0 10px var(--electric-gold);
+      animation: dotBlink 1.8s infinite ease-in-out;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    .title-block h1 {
+      font-size: clamp(1.75rem, 6.8vw, 2.45rem);
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.03em;
       line-height: 1.05;
       text-transform: uppercase;
-      margin-bottom: 0.4rem;
-      width: 100%;
+      background: linear-gradient(180deg, #ffffff 20%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
     }
 
-    h2 {
-      font-size: clamp(1rem, 3vw, 1.65rem);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      width: 100%;
-    }
-
-    .message {
-      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
-      line-height: 1.55;
-      color: #262321;
-      max-width: 540px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .message strong {
-      display: block;
+    .title-block .subtitle {
+      margin-top: 0.25rem;
+      font-size: clamp(0.78rem, 2.9vw, 0.92rem);
       font-weight: 700;
-      margin-bottom: 0.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--electric-gold);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
     }
 
-    .bottom-bar-wrapper {
+    .qr-card {
+      width: 100%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: clamp(1rem, 3vh, 1.45rem) 1.15rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .mystic-tagline {
+      font-size: clamp(0.88rem, 3.2vw, 1rem);
+      line-height: 1.35;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    .mystic-tagline strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .qr-stage {
+      position: relative;
+      padding: 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.2), rgba(0, 104, 71, 0.28));
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      box-shadow:
+        0 0 28px rgba(56, 189, 248, 0.2),
+        0 10px 25px rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .qr-stage:hover {
+      transform: scale(1.015);
+      box-shadow:
+        0 0 36px rgba(253, 224, 71, 0.28),
+        0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--electric-gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 6px; left: 6px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 6px; }
+    .corner.tr { top: 6px; right: 6px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 6px; }
+    .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: 6px; right: 6px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 6px; }
+
+    .qr-white-box {
+      position: relative;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    #qrcode {
+      width: clamp(205px, 54vw, 248px);
+      height: clamp(205px, 54vw, 248px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .qr-center-badge {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      background: #ffffff;
+      border-radius: 13px;
+      padding: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+
+    .qr-center-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .scan-hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #bae6fd;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Botones discretos para descargar y compartir QR */
+    .qr-utility-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.1rem;
+    }
+
+    .utility-btn {
+      background: rgba(15, 23, 42, 0.55);
+      color: #e2e8f0;
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      border-radius: 999px;
+      padding: 0.36rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .utility-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(253, 224, 71, 0.5);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .utility-btn:active {
+      transform: scale(0.97);
+    }
+
+    .utility-feedback {
+      min-height: 1rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--electric-gold);
+      opacity: 0.92;
+    }
+
+    .action-footer {
       width: 100%;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 0 1rem;
-    }
-
-    .bottom-bar {
-      background-color: #006847;
-      width: 92%;
-      max-width: 960px;
-      padding: 1.5rem 2.25rem;
-      clip-path: polygon(45px 0, calc(100% - 45px) 0, 100% 100%, 0 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto;
-      box-shadow: 0 6px 18px rgba(0, 104, 71, 0.22);
+      gap: 0.55rem;
     }
 
     .cta-button {
-      background-color: #fde047;
-      color: #06281e;
+      width: 100%;
+      background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
+      color: #052e22;
       text-decoration: none;
-      font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+      font-size: clamp(0.95rem, 3.6vw, 1.08rem);
       font-weight: 800;
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      text-align: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.8rem;
+      gap: 0.55rem;
+      padding: 0.92rem 1.25rem;
       border-radius: 999px;
       border: 2px solid #fef08a;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow:
+        0 8px 24px rgba(0, 104, 71, 0.55),
+        0 0 18px rgba(253, 224, 71, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .cta-button:hover {
-      background-color: #ffffff;
-      color: #004d34;
+      background: #ffffff;
+      color: var(--antamina-green);
       border-color: #ffffff;
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
     }
 
     .cta-button:active {
-      transform: translateY(0) scale(0.99);
+      transform: scale(0.98);
     }
 
-    @media (max-width: 600px) {
-      .container {
-        padding: 1.25rem 1rem;
-      }
+    .domain-strip {
+      width: 100%;
+      background: rgba(0, 104, 71, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ecfdf5;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(6px);
+    }
 
-      h1 {
-        font-size: clamp(2.15rem, 9.5vw, 2.8rem);
-      }
+    .domain-strip span {
+      color: var(--electric-gold);
+      font-weight: 800;
+    }
 
-      h2 {
-        font-size: clamp(0.92rem, 3.8vw, 1.15rem);
+    @media (max-height: 680px) {
+      .main-shell {
+        padding: 0.65rem 1rem;
+        gap: 0.5rem;
       }
-
-      .message {
-        font-size: 1.05rem;
-        line-height: 1.45;
+      .qr-card {
+        padding: 0.75rem 1rem;
+        gap: 0.45rem;
       }
-
-      .bottom-bar-wrapper {
-        padding: 0;
-        width: 100%;
+      #qrcode {
+        width: 175px;
+        height: 175px;
       }
-
-      .bottom-bar {
-        width: 100%;
-        clip-path: none;
-        padding: 1.25rem 1rem;
-        box-shadow: 0 -4px 14px rgba(0, 104, 71, 0.18);
+      .qr-center-badge {
+        width: 44px;
+        height: 44px;
       }
-
       .cta-button {
-        width: 100%;
-        max-width: 360px;
-        margin: 0 auto;
-        padding: 0.85rem 1.1rem;
-        font-size: 0.98rem;
+        padding: 0.75rem 1rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="container">
-    <div class="icon-wrapper">
-      <img src="./web-app-manifest-192x192.png" alt="SARA - Sistema de Alerta de Tormenta Eléctrica" class="sara-icon">
-    </div>
+  <main class="main-shell">
+    <header class="brand-header">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>Nuevo Portal Oficial · Antamina</span>
+      </div>
+      <div class="title-block">
+        <h1>SARA</h1>
+        <p class="subtitle">Sistema de Alerta de Tormentas Eléctricas</p>
+      </div>
+    </header>
 
-    <div class="titles-group">
-      <h1>NOS MUDAMOS</h1>
-      <h2>PARA OFRECER UN MEJOR SERVICIO</h2>
-    </div>
+    <section class="qr-card" aria-label="Código QR de acceso a SARA">
+      <p class="mystic-tagline">
+        <strong>La naturaleza avisa, SARA te protege.</strong><br>
+        Escanea el código o pulsa el enlace para ingresar al monitoreo en tiempo real.
+      </p>
 
-    <div class="message">
-      <strong>¡Tu seguridad es nuestra prioridad!</strong>
-      <span>La naturaleza avisa, SARA te protege.</span>
-    </div>
+      <a href="https://antasecurity.com/" class="qr-stage" title="Ir a https://antasecurity.com/">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+
+        <div class="qr-white-box">
+          <div id="qrcode"></div>
+          <div class="qr-center-badge">
+            <img id="saraLogoImg" src="./web-app-manifest-192x192.png" alt="Logo SARA">
+          </div>
+        </div>
+      </a>
+
+      <div class="scan-hint">
+        <span>⚡ Apunta con la cámara de tu celular</span>
+      </div>
+
+      <div class="qr-utility-actions" role="group" aria-label="Acciones del código QR">
+        <button type="button" class="utility-btn" id="downloadQrBtn">
+          ⬇ Descargar QR
+        </button>
+        <button type="button" class="utility-btn" id="shareQrBtn">
+          ↗ Compartir
+        </button>
+      </div>
+      <div class="utility-feedback" id="qrFeedback" aria-live="polite"></div>
+    </section>
+
+    <footer class="action-footer">
+      <a class="cta-button" id="directLink" href="https://antasecurity.com/">
+        Ingresar a SARA → antasecurity.com
+      </a>
+      <div class="domain-strip">
+        Nos mudamos de dominio · Seguridad Patrimonial <span>Antamina</span>
+      </div>
+    </footer>
   </main>
 
-  <footer class="bottom-bar-wrapper">
-    <div class="bottom-bar">
-      <a class="cta-button" href="https://antasecurity.com">
-        Ir al sitio seguro → https://antasecurity.com
-      </a>
-    </div>
-  </footer>
+  <script>
+    // URL destino (cuando migres a enlace dinámico, actualiza solo esta constante)
+    const TARGET_URL = "https://antasecurity.com/";
+
+    function setFeedback(msg) {
+      const el = document.getElementById("qrFeedback");
+      if (!el) return;
+      el.textContent = msg;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.textContent = "";
+      }, 2800);
+    }
+
+    async function buildQrPngBlob() {
+      const size = 600;
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = size;
+      exportCanvas.height = size;
+      const ctx = exportCanvas.getContext("2d");
+
+      // Fondo blanco limpio con margen de seguridad
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+
+      const qrSourceCanvas = document.querySelector("#qrcode canvas");
+      const qrSourceImg = document.querySelector("#qrcode img");
+      const pad = 36;
+      const qrDrawSize = size - pad * 2;
+
+      if (qrSourceCanvas && qrSourceCanvas.width > 0) {
+        ctx.drawImage(qrSourceCanvas, pad, pad, qrDrawSize, qrDrawSize);
+      } else if (qrSourceImg && qrSourceImg.complete && qrSourceImg.naturalWidth > 0) {
+        ctx.drawImage(qrSourceImg, pad, pad, qrDrawSize, qrDrawSize);
+      }
+
+      // Badge central con el logo de SARA si está disponible
+      const logoImg = document.getElementById("saraLogoImg");
+      const badgeSize = 112;
+      const badgeX = (size - badgeSize) / 2;
+      const badgeY = (size - badgeSize) / 2;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(badgeX - 6, badgeY - 6, badgeSize + 12, badgeSize + 12, 20);
+      ctx.fill();
+
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        try {
+          ctx.drawImage(logoImg, badgeX, badgeY, badgeSize, badgeSize);
+        } catch (_) {
+          // Si el origen bloquea canvas, mantiene el espacio blanco central intacto
+        }
+      }
+
+      return new Promise((resolve) => {
+        exportCanvas.toBlob((blob) => resolve(blob), "image/png");
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const qrContainer = document.getElementById("qrcode");
+      new QRCode(qrContainer, {
+        text: TARGET_URL,
+        width: 512,
+        height: 512,
+        colorDark: "#06281e",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      const downloadBtn = document.getElementById("downloadQrBtn");
+      const shareBtn = document.getElementById("shareQrBtn");
+
+      downloadBtn.addEventListener("click", async () => {
+        try {
+          const blob = await buildQrPngBlob();
+          if (!blob) throw new Error("No se pudo generar la imagen");
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "QR-SARA-Antamina.png";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          setFeedback("✓ QR descargado");
+        } catch (_) {
+          setFeedback("No se pudo descargar el QR");
+        }
+      });
+
+      shareBtn.addEventListener("click", async () => {
+        try {
+          const blob = await buildQrPngBlob();
+          const file = blob ? new File([blob], "QR-SARA-Antamina.png", { type: "image/png" }) : null;
+
+          if (navigator.share) {
+            const shareData = {
+              title: "SARA · Sistema de Alerta de Tormentas Eléctricas",
+              text: "Ingresa a SARA (Antamina):",
+              url: TARGET_URL
+            };
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              shareData.files = [file];
+            }
+            await navigator.share(shareData);
+            setFeedback("✓ Compartido");
+            return;
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(TARGET_URL);
+            setFeedback("✓ Enlace copiado");
+          } else {
+            setFeedback(TARGET_URL);
+          }
+        } catch (err) {
+          if (err && err.name !== "AbortError") {
+            setFeedback("No se pudo compartir");
+          }
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
